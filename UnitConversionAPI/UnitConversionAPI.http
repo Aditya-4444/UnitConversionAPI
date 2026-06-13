@@ -1,0 +1,41 @@
+# @UnitConversionAPI_HostAddress = http://localhost:5080
+
+@host = http://localhost:5029
+
+### Convert meters to feet
+GET {{host}}/api/v1/conversions?value=10&from=m&to=ft
+Accept: application/json
+
+### Convert Celsius to Fahrenheit
+GET {{host}}/api/v1/conversions?value=100&from=celsius&to=fahrenheit
+Accept: application/json
+
+### Convert kilograms to pounds (POST variant)
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 75,
+  "from": "kg",
+  "to": "lb"
+}
+
+### List all supported units
+GET {{host}}/api/v1/units
+Accept: application/json
+
+### List length units only
+GET {{host}}/api/v1/units?category=length
+Accept: application/json
+
+### List supported categories
+GET {{host}}/api/v1/units/categories
+Accept: application/json
+
+### Error: unknown unit (400)
+GET {{host}}/api/v1/conversions?value=1&from=m&to=parsec
+Accept: application/json
+
+### Error: incompatible categories (400)
+GET {{host}}/api/v1/conversions?value=1&from=m&to=kg
+Accept: application/json

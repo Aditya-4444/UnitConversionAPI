@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UnitConversionApi.Business/UnitConversionApi.Business.csproj" />
+  <Project Path="UnitConversionApi.Models/UnitConversionApi.Models.csproj" />
+  <Project Path="UnitConversionAPI/UnitConversionAPI.csproj" />
+  <Project Path="UnitConversionTest/UnitConversionTest.csproj" Id="8ec59a4e-b460-4ef3-8810-a706c46ef198" />
+</Solution>
